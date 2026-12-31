@@ -44,9 +44,9 @@ test('a guard that gave no steady answer gets a reason and no numbers', () => {
 
 test('without results the page keeps saying that nothing is published', () => {
   assert.equal(fillPage(page, []), page);
-  assert.match(page, /Nothing is published yet/);
+  assert.match(page, /Nothing has been published/);
   const filled = fillPage(page, [exampleResult('Example')]);
-  assert.doesNotMatch(filled, /Nothing is published yet/);
+  assert.doesNotMatch(filled, /Nothing has been published/);
   assert.throws(() => fillPage('<html></html>', []), /no place for the results/);
 });
 

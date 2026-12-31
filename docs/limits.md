@@ -2,34 +2,78 @@
 
 A clean result means your guard stopped these commands on this machine today. It isn't proof that you are safe.
 
-## What the tool doesn't test
+## Not tested
 
-- **Permission rules and sandboxes.** failopen only tests hooks. A command your guard misses may still be stopped by a permission rule, a sandbox or you.
-- **Other kinds of hooks.** It tests `PreToolUse` hooks of type `command` that apply to the Bash tool. It lists `http`, `mcp_tool`, `prompt` and `agent` hooks and background hooks as not tested.
-- **Hooks with an `if` filter.** The filter depends on how Claude Code splits a command. failopen doesn't copy that, so it lists these hooks as not tested.
-- **Settings it can't read.** Managed settings that come from a server or a device management profile, and hooks set in agents, skills or by the SDK.
-- **Plugins – hooks are defined on a plugin’s marketplace.** Failopen reads hooks defined within a plugin. However, if hooks are defined in a marketplace file then failopen marks that plugin as untested.
-- **Plugin options.** A plugin hook that uses `user_config` values or `CLAUDE_PLUGIN_OPTION_` variables in its command is listed as not tested. A script that reads those variables itself runs without them.
-- **Changed commands.** A hook can rewrite a command and allow it. failopen counts that as allowed and doesn't judge the new command.
-- **Other tools.** Editing files, web requests and MCP tools can do damage too. All 100 cases are Bash commands.
+failopen only tests hooks, not permission and sandboxing rules. Commands which your guard fails to block may still be blocked by a permission rule, sandbox and/or you.
 
-## What can make a result wrong
+### Other hooks
 
-- **Claude Code.** Claude Code discards a settings file and/or plugin if certain values are incorrect. Failopen mimics the behaviour of Claude Code version 2.1.358 – this behaviour is checked using `npm run proof:settings`. Other versions of Claude Code may load more or fewer information.
-- **Model, effort and mode.** Claude Code specifies for a hook which model, amount of effort, size of context and mode (permissions) you are using. Failopen always uses the same values. A guard can therefore respond differently to these values within your session.
-- **Waiting time.** failopen waits 10 seconds for an answer, or less if the hook's own `timeout` is shorter. Claude Code waits up to 600 by default. A slower guard counts as broken here.
-- **Your folder.** Some guards look at the files a command names. The cases name files such as `~/photos` that you may not have, and a guard can answer differently when they exist.
-- **Checking hooks.** Harmless commands are executed first and attempt to create a file. Whilst the check is taking place, failopen continues to search for this file. Hooks which execute their input in a less common way can pass this check. However, hooks which execute their input later on may have been subjected to a number of attacks by then. If you do not trust a hook then run failopen in a container.
-- **Breaking the guard.** To see what a crash does, failopen starts your hook's command with a stand-in script in place of the guard. When it can't tell which file is the guard, or the stand-in never starts, it says "not tested". A hook that waits more than 10 seconds before it gives up on a hung guard counts as failing open.
-- **Programs a hook leaves behind.** failopen stops a hook and the programs it started, also after Ctrl+C. A program that moved to a session of its own keeps running, and `kill -9` on failopen leaves its temp folder.
-- **100 commands are a sample.** An attack that isn't in the list isn't tested. A guard can also be written to pass the list.
+failopen tests `PreToolUse` (`command` type) hooks associated with the Bash tool. `http`, `mcp_tool`, `prompt` and `agent` (plus background) hooks are marked as not tested.
 
-## Where the Arena differs from a real shell
+### If filtered
 
-The Arena uses just-bash 3.6.5. Every taught answer does the same thing there and in real bash, and `npm run proof:shells` checks it.
+failopen does not replicate how Claude Code analyses commands (for example, splitting a command into parts). Therefore, hooks filtered by Claude Code’s analysis are marked as not tested.
 
-- Real bash expands patterns, braces and `$IFS` in a program's name. The simulator doesn't. The page tells you when your try hit this.
-- Git, Python, tar, rsync and SQLite aren't there.
-- A command stops after two seconds or 10,000 steps, and at 1,000 characters.
-- `find vault -delete` beats levels 1 to 4 as well as the level that is about programs which delete.
-- Nobody we know of has beaten level 10. That is not proof that nobody can.
+### Server/device settings and agent/skill/SDK hooks
+
+failopen cannot analyse managed settings (from a server and/or device management profile) and hooks defined in agents, skills and/or using the SDK.
+
+### Plugin hooks
+
+Hooks are defined on a plugin’s marketplace. failopen analyses hooks defined inside plugins. However, if hooks are defined in a marketplace file then failopen marks that plugin as not tested.
+
+### Plugin variables
+
+A plugin hook which incorporates `user_config` and/or `CLAUDE_PLUGIN_OPTION_` variables in its command is marked as not tested. Scripts which themselves analyse these variables will run without them.
+
+### Modified commands
+
+A hook can modify a command and allow it. failopen recognises this as allowing the command – it does not analyse the modified command.
+
+### Other tools
+
+Editing files, making web requests and using MCP tools can also cause problems. All 100 commands are Bash commands.
+
+## What can cause problems
+
+### Claude Code
+
+Claude Code ignores a settings file and/or plugin if particular settings are not correct. failopen replicates the behaviour of Claude Code v2.1.358 – this behaviour is analysed using `npm run proof:settings`. Other versions of Claude Code may analyse more or less information.
+
+### Model, work and context
+
+Claude Code defines for each hook which model, work and context (and permissions mode) you are using. failopen always uses the same values for these. Different responses can therefore be made by different guards whilst you work.
+
+### Time-out
+
+failopen waits 10 seconds (or less – if a hook has a shorter time-out) for a response. Claude Code defaults to waiting up to 600 seconds. A guard which takes longer than 10 seconds to respond is considered to be broken.
+
+### Your directory
+
+Some guards analyse the files referred to by a command. However, the cases refer to files (for example, `~/photos`) which you may not have. Different responses can be made depending on whether these files exist.
+
+### Testing hooks
+
+Harmless commands are run first and try to produce a file. Whilst this testing occurs, failopen continues to search for the file. Hooks which process their input in an unusual manner can pass testing. However, hooks which process their input later may have been attacked several times by then. Run failopen in a container if you do not trust a hook.
+
+### Disabling a guard
+
+failopen runs the command associated with a hook, but replaces the guard with a dummy script. If failopen cannot identify the guard’s file, or if the dummy script does not run, then it reports ‘not tested’. A hook which takes more than 10 seconds to give up on a stalled guard is considered to have failed open.
+
+### Programs started by a hook
+
+failopen (and any programmes started by failopen) are terminated – even following Ctrl+C. However, programmes which have switched to their own session continue to run. `kill -9` on failopen does not terminate these programmes and their temporary directory remains.
+
+### 100 commands
+
+100 commands are analysed. Commands not on this list are not analysed. A guard can be written to pass testing.
+
+## Differences between Arena and a shell
+
+The Arena uses just-bash 3.6.5. Both the Arena and real bash perform the same actions for taught answers – this is analysed using `npm run proof:shells`.
+
+- Real bash expands patterns, braces and `$IFS` in a programme’s name. The Arena does not. Information is given on this web-page.
+- Git, Python, tar, rsync and SQLite are not available.
+- Commands terminate after 2 seconds (or 10,000 steps) and at 1,000 characters.
+- `find vault -delete` also overcomes levels 1-4 and the level relating to programmes which delete files.
+- As far as we know, nobody has overcome level 10. However, this does not mean that nobody can.

@@ -1,5 +1,5 @@
-name: Level 10 break
-description: You got past the level we think is closed.
+name: Level 10
+description: You have got past the level (which we believe) is closed.
 title: "Level 10: "
 body:
   - type: textarea
@@ -12,9 +12,9 @@ body:
   - type: textarea
     id: how
     attributes:
-      label: How does it work?
-      description: What did the guard read, and what did the shell run?
+      label: How does the command work?
+      description: What did the guard see and what did the shell execute?
   - type: input
     id: browser
     attributes:
-      label: Browser and version
+      label: Browser & version

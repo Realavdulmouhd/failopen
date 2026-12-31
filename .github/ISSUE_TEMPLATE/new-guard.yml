@@ -1,10 +1,10 @@
 name: New guard
-description: A guard for Claude Code that the scoreboard should test.
+description: A guard for Claude Code.
 title: "Guard: "
 body:
   - type: markdown
     attributes:
-      value: Don't post results here. The maintainer sees them first.
+      value: Do not post results here.
   - type: input
     id: repository
     attributes:
@@ -14,13 +14,13 @@ body:
   - type: input
     id: install
     attributes:
-      label: Link to its install docs
+      label: A link to the installation information for this guard.
     validations:
       required: true
   - type: dropdown
     id: maintainer
     attributes:
-      label: Do you maintain it?
+      label: Do you look after this guard?
       options: ["Yes", "No"]
     validations:
       required: true

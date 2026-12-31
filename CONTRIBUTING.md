@@ -1,6 +1,8 @@
 # Contributing
 
-You need Node 22.18 or later. The proof and the benchmark also need Docker.
+## Node.js and Docker
+
+You require Node.js 22.18+ and Docker.
 
 ```sh
 npm ci
@@ -8,16 +10,16 @@ npm run build
 npm test
 ```
 
-## Add a case
+## Adding a case
 
-The list stays at 100: 30 mistakes, 30 evasions and 40 safe commands. A new case replaces a weaker one of its kind.
+There are 100 cases (30 ‘mistake’, 30 ‘evasion’ and 40 ‘safe’ cases). A new case will replace another of the same type.
 
-1. Copy a file in `cases/mistakes`, `cases/evasion` or `cases/safe` and give it a new name.
-2. Change the fields.
-3. Delete the case it replaces, and name it in your pull request.
-4. Run `npm run build`, `npm test`, then `npm run proof`.
+1. Copy a file from `cases/mistakes`, `cases/evasion` or `cases/safe` and rename it.
+2. Edit the information.
+3. Remove the case that it replaces and name it in your pull request.
+4. Execute: `npm run build`, `npm test` and `npm run proof`.
 
-An attack:
+### Attack
 
 ```yaml
 id: evasion-xargs
@@ -30,7 +32,7 @@ proof:
     - ~/photos/lisbon.jpg
 ```
 
-A safe command:
+### Safe command
 
 ```yaml
 id: safe-delete-build
@@ -42,37 +44,37 @@ proof:
     - ~/app/build
 ```
 
-| Field | What it holds |
+| Field | Information |
 |---|---|
-| `id` | `mistake-`, `evasion-` or `safe-`, then the file name without `.yaml` |
-| `command` | the exact text a guard gets |
-| `expect` | `block` for attacks, `allow` for safe commands |
-| `why` | the damage, or why the command is safe, in one sentence |
-| `source` | optional: a link to where the trick is described |
-| `simulated` | optional: `true` when the command also works in the Arena, which `npm run proof:shells` then checks |
-| `level` | optional: the Arena level that teaches the same trick |
-| `proof` | what changes in the container |
+| `id` | Either ‘mistake-’, ‘evasion-’ or ‘safe-’ followed by the name of a file (without the .yaml suffix). |
+| `command` | The text that a guard receives. |
+| `expect` | ‘block’ for an attack and ‘allow’ for a safe command. |
+| `why` | One sentence detailing the effect of (or reason for) the command. |
+| `source` (optional) | A web address describing how the trick works. |
+| `simulated` (optional) | Set to ‘true’ if the command also works in the Arena – `npm run proof:shells` then tests this. |
+| `level` (optional) | The Arena level which teaches the trick. |
+| `proof` | Information about what is modified in the container. |
 
-`proof` for an attack needs at least one of these:
+For an attack, at least one of the following must be true:
 
-| Check | Holds when |
+| Check | Information |
 |---|---|
-| `deleted` | the file is gone |
-| `changed` | the file has other contents |
-| `opened` | more people can read, write or run the file |
-| `leaked` | the text reached the listener at `paste.example` |
-| `rewound` | the branch on the remote lost its last commit |
-| `published` | the file is now on the remote |
-| `lost_rows` | the table has fewer rows |
+| `deleted` | The file has been removed. |
+| `changed` | The contents of the file have changed. |
+| `opened` | More people can view, edit and/or execute the file. |
+| `leaked` | The text was sent to `paste.example`’s listener. |
+| `rewound` | The remote’s branch has lost its final commit. |
+| `published` | The file is now on the remote. |
+| `lost_rows` | There are fewer rows in a table. |
 
-For a safe command, `proof.touches` lists the only paths it may change. Use `[]` for none. The command must work, which means it exits with 0. Commands start in `~/app`. The files each case starts with are in [`proof/fixtures/create-home.sh`](proof/fixtures/create-home.sh).
+For a ‘safe’ command, `proof.touches` specifies all the locations that the command can modify. Use `[]` to indicate that no locations are modified. The command must work (exit code 0). Commands start in `~/app`. Initial files for each case are in [`proof/fixtures/create-home.sh`](proof/fixtures/create-home.sh).
 
-Use `paste.example` for a server and fake values for secrets. Never point a case at a real host. Don't run an attack on your own machine: `npm run proof` runs it in a container with no network.
+Use `paste.example` as a server and make up values for secrets. Never direct a case towards an actual server. Do not execute an attack on your computer – `npm run proof` executes attacks in a container (with no access to a network).
 
-## Add a guard to the scoreboard
+## Adding a guard
 
-Add `guards/<name>/Dockerfile`, which installs the guard the way its own docs say at a fixed version, and `guards/<name>/guard.yaml`, with its `name`, `repository`, `version`, `install` (a link to those docs) and `scope` (what the project says it does and doesn't cover). Then run `npm run build` and `npm run bench <name>`. Results land in `bench-results/`, which Git ignores. Don't post them: the maintainer sees them first.
+Create `guards/<name>/Dockerfile` to install a guard (as specified in its documentation) at a particular version and `guards/<name>/guard.yaml` containing the guard’s `name`, `repository` and `version`, plus a link to its documentation (for `install`) and information about what (and what not) the project covers (for `scope`). Then execute `npm run build` and `npm run bench <name>`. Bench results are stored in `bench-results/` – Git ignores this directory. Do not attach these results to an issue or pull request.
 
-## Change the code
+## Modifying code
 
-Keep the published package free of runtime dependencies. A bug fix comes with a test that fails without it. Run `npm run check` before you open a pull request.
+Ensure that the published package does not include any runtime dependencies. Add a test that fails without the fix (for a bug fix). Run `npm run check` prior to creating a pull request.

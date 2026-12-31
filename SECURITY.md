@@ -1,19 +1,21 @@
 # Security
 
-## A way past a real guard
+## Past a guard
 
-Tell that guard's maintainer first, the way their own security policy asks. Give them at least seven days before you post it here or anywhere else. An issue in this repository is public the moment you open it.
+Contact the person responsible for that guard (as requested by their security policy) at least 7 days prior to posting information (either here or elsewhere). Information becomes available in this repository as soon as you create an issue.
 
-A win in the Arena is different. Those guards are ours and protect nothing, so post it.
+## Arena guards
 
-## A bug in failopen
+These guards belong to us and do not protect anything – so you can post information.
 
-Report these in private through [GitHub's form](https://github.com/Realavdulmouhd/failopen/security/advisories/new):
+## Failopen
 
-- failopen runs a test command, or sends one to a hook that already ran the harmless check
-- it changes your settings, hooks or project files
-- it prints a secret from your settings or environment
-- the Arena sends what you type anywhere without you pressing "Contribute this trick"
-- text from a hook or a link runs as code in the terminal or the page
+Use [GitHub](https://github.com/Realavdulmouhd/failopen/security/advisories/new) to privately report any of the following:
 
-Say which version you used and how to repeat it. Leave real secrets out.
+- Failopen executes (or instructs a hook to execute) a command – where that hook has previously executed a non-harmful check
+- Failopen alters your settings, hooks and/or project files
+- Failopen displays information from your settings and/or environment
+- Information that you enter (without clicking ‘Contribute this trick’) is sent by the Arena to various places.
+- Code (from a hook and/or a web-link) is executed in your terminal and/or web-page.
+
+State which version of failopen you used and explain how you did this. Do not include any ‘secret’ information.

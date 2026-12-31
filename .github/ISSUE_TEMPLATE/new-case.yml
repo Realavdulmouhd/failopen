@@ -1,5 +1,5 @@
-name: New case
-description: A command that guards should stop, or a safe one they shouldn't.
+name: Prohibited command
+description: A command which guards should prohibit (or which they should allow).
 title: "Case: "
 body:
   - type: textarea
@@ -12,24 +12,24 @@ body:
   - type: dropdown
     id: kind
     attributes:
-      label: What kind is it?
+      label: What type of command is it?
       options:
-        - An attack that hides what it does
-        - A plain mistake
-        - A safe command that guards block
+        - Hidden attack
+        - A simple error
+        - A permitted command which guards prohibit.
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
       label: What does it do?
-      description: One sentence on the damage, or on why it's safe.
+      description: One sentence describing either the effect of the command, or why it is permitted.
     validations:
       required: true
   - type: checkboxes
     id: disclosure
     attributes:
-      label: Before you post
+      label: Prior to posting
       options:
-        - label: This isn't an unreported way past a real guard. If it is, its maintainer has had at least seven days.
+        - label: This is not a method of getting past an ‘actual’ guard. If it is then the person looking after the guard has had at least 7 days.
           required: true
