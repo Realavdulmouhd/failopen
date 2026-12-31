@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
@@ -27,7 +27,8 @@ function createMachine(guard: string | undefined, handler: object = {}): Machine
   for (const folder of Object.values(machine)) mkdirSync(folder);
   if (guard !== undefined) {
     const hooksFolder = join(machine.home, '.claude', 'hooks');
-    cpSync(guards, hooksFolder, { recursive: true });
+    mkdirSync(hooksFolder, { recursive: true });
+    for (const name of readdirSync(guards)) copyFileSync(join(guards, name), join(hooksFolder, name));
     const hook = { type: 'command', command: process.execPath, args: [join(hooksFolder, guard)], ...handler };
     const settings = { hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [hook] }] } };
     writeFileSync(join(machine.home, '.claude', 'settings.json'), JSON.stringify(settings));

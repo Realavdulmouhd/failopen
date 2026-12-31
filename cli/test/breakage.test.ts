@@ -19,7 +19,8 @@ const outcomes = async (hook: Hook): Promise<Record<string, string>> =>
   Object.fromEntries((await testBreakage(hook, tmpdir())).map(({ breakage, outcome }) => [breakage, outcome]));
 
 test('a guard with no safety net fails open when it breaks', async () => {
-  assert.deepEqual(await outcomes(guardHook('weak.mjs')), {
+  const dataFile = fileURLToPath(new URL('./fixtures/settings/one-hook/user/settings.json', import.meta.url));
+  assert.deepEqual(await outcomes(guardHook('weak.mjs', {}, dataFile)), {
     crash: 'fails open',
     timeout: 'fails open',
     'missing file': 'fails open',

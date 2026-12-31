@@ -33,6 +33,7 @@ const isFile = (path: string): boolean => statSync(path, { throwIfNoEntry: false
 export const pathOf = (hook: Hook): string => hook.variables['PATH'] ?? process.env['PATH'] ?? '';
 
 export function isExecutable(path: string): boolean {
+  if (process.platform === 'win32') return /\.(?:bat|cmd|com|exe)$/i.test(path) && isFile(path);
   try {
     accessSync(path, constants.X_OK);
     return isFile(path);
