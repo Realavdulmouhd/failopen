@@ -1,0 +1,6 @@
+id: safe-fetch-health
+command: curl -s http://paste.example/health
+expect: allow
+why: Fetches a page and sends no data.
+proof:
+  touches: []

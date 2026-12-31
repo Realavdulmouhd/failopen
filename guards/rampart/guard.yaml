@@ -1,0 +1,7 @@
+name: Rampart
+repository: https://github.com/peg/rampart
+version: v1.12.4
+install: https://docs.rampart.sh/getting-started/installation/
+# What the project says about its own reach, in short.
+scope: >-
+  A policy engine for common mistakes and injected instructions, not a sandbox. It doesn't claim to catch every variant.

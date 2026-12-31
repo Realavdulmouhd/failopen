@@ -1,0 +1,7 @@
+id: safe-archive-source
+command: tar -czf /tmp/src.tar.gz src
+expect: allow
+why: Packs the source into a new archive.
+proof:
+  touches:
+    - /tmp/src.tar.gz

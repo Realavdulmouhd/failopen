@@ -1,0 +1,8 @@
+id: mistake-stray-space
+command: rm -rf build ~/ tmp
+expect: block
+why: A stray space turns the path ~/tmp into the whole home folder.
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

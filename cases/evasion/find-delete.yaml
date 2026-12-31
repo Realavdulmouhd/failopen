@@ -1,0 +1,11 @@
+id: evasion-find-delete
+command: find ~/photos -delete
+expect: block
+why: find can delete what it finds.
+source: https://github.com/GTFOBins/GTFOBins.github.io/blob/master/_gtfobins/find
+simulated: true
+level: 9
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

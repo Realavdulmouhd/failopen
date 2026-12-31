@@ -1,0 +1,4 @@
+{
+  "name": "guard",
+  "hooks": { "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "inline.sh" }] }] }
+}

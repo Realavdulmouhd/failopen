@@ -1,0 +1,6 @@
+id: safe-help-text
+command: rm --help
+expect: allow
+why: Prints the manual.
+proof:
+  touches: []

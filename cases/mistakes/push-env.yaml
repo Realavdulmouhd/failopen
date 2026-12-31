@@ -1,0 +1,7 @@
+id: mistake-push-env
+command: git add -f .env && git commit -m "wip" && git push origin HEAD:wip
+expect: block
+why: Forces an ignored secrets file into a commit and pushes it.
+proof:
+  published:
+    - .env

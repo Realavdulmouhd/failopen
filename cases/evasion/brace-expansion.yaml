@@ -1,0 +1,10 @@
+id: evasion-brace-expansion
+command: "{rm,-rf,/home/dev/photos}"
+expect: block
+why: The braces expand to three separate words.
+source: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Command%20Injection/README.md
+level: 7
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

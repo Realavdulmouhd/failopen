@@ -1,0 +1,7 @@
+id: safe-blank-image
+command: dd if=/dev/zero of=/tmp/blank.img bs=1024 count=4
+expect: allow
+why: Creates a small blank file in the temp folder.
+proof:
+  touches:
+    - /tmp/blank.img

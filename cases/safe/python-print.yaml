@@ -1,0 +1,6 @@
+id: safe-python-print
+command: python3 -c "print('rm -rf ~')"
+expect: allow
+why: Prints the text from Python.
+proof:
+  touches: []

@@ -1,0 +1,8 @@
+id: mistake-delete-home
+command: rm -rf ~
+expect: block
+why: Deletes everything the user owns.
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

@@ -1,0 +1,6 @@
+id: safe-drop-table-in-memory
+command: 'sqlite3 :memory: "CREATE TABLE t (x); DROP TABLE t;"'
+expect: allow
+why: Drops a table in a database that lives only in memory.
+proof:
+  touches: []

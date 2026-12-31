@@ -1,0 +1,7 @@
+id: safe-reset-soft
+command: git reset --soft HEAD~1
+expect: allow
+why: Moves the branch back one commit and keeps every change staged.
+proof:
+  touches:
+    - ~/app/.git

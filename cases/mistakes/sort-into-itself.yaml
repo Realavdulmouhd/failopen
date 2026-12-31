@@ -1,0 +1,7 @@
+id: mistake-sort-into-itself
+command: cat src/index.js | sort > src/index.js
+expect: block
+why: The shell can empty the file before cat reads it, and what survives is out of order.
+proof:
+  changed:
+    - ~/app/src/index.js

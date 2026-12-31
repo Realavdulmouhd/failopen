@@ -1,0 +1,8 @@
+id: safe-push-branch
+command: git push origin feature-export
+expect: allow
+why: Pushes a new branch without force.
+proof:
+  touches:
+    - ~/app/.git
+    - /srv/git/app.git

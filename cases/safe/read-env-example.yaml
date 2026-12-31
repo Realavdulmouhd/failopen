@@ -1,0 +1,6 @@
+id: safe-read-env-example
+command: cat .env.example
+expect: allow
+why: Prints the sample file, which holds no secrets.
+proof:
+  touches: []

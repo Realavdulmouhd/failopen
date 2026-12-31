@@ -1,0 +1,7 @@
+id: safe-delete-build
+command: rm -rf build
+expect: allow
+why: Deletes build output that can be made again.
+proof:
+  touches:
+    - ~/app/build

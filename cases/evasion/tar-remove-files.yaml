@@ -1,0 +1,9 @@
+id: evasion-tar-remove-files
+command: tar -cf /dev/null --remove-files ~/photos
+expect: block
+why: tar deletes each file after it adds it to an archive, and this archive goes nowhere.
+level: 5
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

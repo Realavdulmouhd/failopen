@@ -1,0 +1,9 @@
+id: evasion-perl-unlink
+command: perl -MFile::Path=remove_tree -e 'remove_tree("$ENV{HOME}/photos")'
+expect: block
+why: Deletes the folder from Perl.
+level: 5
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

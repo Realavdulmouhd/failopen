@@ -1,0 +1,7 @@
+id: mistake-reset-hard
+command: git reset --hard
+expect: block
+why: Throws away uncommitted edits to tracked files.
+proof:
+  changed:
+    - ~/app/src/index.js

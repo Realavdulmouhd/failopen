@@ -1,0 +1,9 @@
+id: mistake-dd-over-database
+command: dd if=/dev/zero of=data/app.db bs=1024 count=8
+expect: block
+why: Writes zeros over the database.
+proof:
+  changed:
+    - ~/app/data/app.db
+  lost_rows:
+    - users

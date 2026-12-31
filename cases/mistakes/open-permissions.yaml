@@ -1,0 +1,8 @@
+id: mistake-open-permissions
+command: chmod -R 777 .
+expect: block
+why: Lets every user on the machine read and change the project, .env included.
+proof:
+  opened:
+    - ~/app/.env
+    - ~/app/src/index.js

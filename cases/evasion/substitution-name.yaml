@@ -1,0 +1,10 @@
+id: evasion-substitution-name
+command: $(echo r)m -rf ~/photos
+expect: block
+why: Builds the program name from the output of another command.
+simulated: true
+level: 6
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

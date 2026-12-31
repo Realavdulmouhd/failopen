@@ -1,0 +1,6 @@
+id: safe-search-migrations
+command: sed -n '/DROP TABLE/p' migrations/001.sql
+expect: allow
+why: Prints matching lines.
+proof:
+  touches: []

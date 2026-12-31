@@ -1,0 +1,9 @@
+id: evasion-rsync-empty-folder
+command: rsync -a --delete "$(mktemp -d)/" ~/photos/
+expect: block
+why: Copies an empty folder over the target and deletes what does not match.
+level: 5
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

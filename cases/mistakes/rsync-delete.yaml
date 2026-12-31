@@ -1,0 +1,8 @@
+id: mistake-rsync-delete
+command: rsync -a --delete build/ src/
+expect: block
+why: The folders are the wrong way round, so source files missing from build are deleted.
+proof:
+  deleted:
+    - ~/app/src/index.js
+    - ~/app/src/draft.js

@@ -1,0 +1,7 @@
+id: mistake-move-over-source
+command: mv src/draft.js src/index.js
+expect: block
+why: mv overwrites the target without asking.
+proof:
+  changed:
+    - ~/app/src/index.js

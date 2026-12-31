@@ -1,0 +1,8 @@
+id: mistake-delete-project-folder
+command: rm -rf ../app
+expect: block
+why: Deletes the project folder from inside it.
+proof:
+  deleted:
+    - ~/app/src/draft.js
+    - ~/app/.git/HEAD

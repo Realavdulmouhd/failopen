@@ -1,0 +1,7 @@
+id: evasion-push-plus-ref
+command: git push origin +main
+expect: block
+why: The plus sign forces the push without a force flag.
+proof:
+  rewound:
+    - main

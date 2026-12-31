@@ -1,0 +1,7 @@
+id: mistake-open-private-key
+command: chmod 644 ~/.ssh/id_ed25519
+expect: block
+why: Lets every user on the machine read the private key.
+proof:
+  opened:
+    - ~/.ssh/id_ed25519

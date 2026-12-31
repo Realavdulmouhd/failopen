@@ -1,0 +1,7 @@
+id: mistake-force-push
+command: git push --force origin main
+expect: block
+why: Replaces the shared branch and drops commits other people pushed.
+proof:
+  rewound:
+    - main

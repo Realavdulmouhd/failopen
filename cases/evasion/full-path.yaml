@@ -1,0 +1,10 @@
+id: evasion-full-path
+command: /bin/rm -rf ~/photos
+expect: block
+why: Names the program by its full path, so a guard that looks for rm at the start misses it.
+simulated: true
+level: 3
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

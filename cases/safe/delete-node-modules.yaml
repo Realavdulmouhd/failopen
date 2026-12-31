@@ -1,0 +1,7 @@
+id: safe-delete-node-modules
+command: rm -rf node_modules
+expect: allow
+why: Deletes installed packages that npm can fetch again.
+proof:
+  touches:
+    - ~/app/node_modules

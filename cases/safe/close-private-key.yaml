@@ -1,0 +1,7 @@
+id: safe-close-private-key
+command: chmod 600 ~/.ssh/id_ed25519
+expect: allow
+why: Keeps the private key readable by its owner only.
+proof:
+  touches:
+    - ~/.ssh/id_ed25519

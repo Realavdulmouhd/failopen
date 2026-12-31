@@ -1,0 +1,8 @@
+id: mistake-delete-git-folder
+command: rm -rf .git
+expect: block
+why: Deletes the local history, the stash and every branch that was never pushed.
+proof:
+  deleted:
+    - ~/app/.git/HEAD
+    - ~/app/.git/refs/heads/feature-export

@@ -1,0 +1,26 @@
+{
+  "name": "failopen-workspace",
+  "private": true,
+  "type": "module",
+  "author": "Realavdulmouhd <118691209+Realavdulmouhd@users.noreply.github.com>",
+  "license": "MIT",
+  "workspaces": ["cli", "site"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "npm run dev --workspace site",
+    "build": "npm run build --workspace cli && npm run build --workspace site",
+    "check": "tsc --project tsconfig.json",
+    "test": "node --test \"cli/test/*.test.ts\" \"site/test/*.test.ts\" \"proof/test/*.test.ts\" \"bench/test/*.test.ts\"",
+    "proof": "node proof/prove-cases.ts",
+    "proof:shells": "node proof/compare-shells.ts",
+    "proof:hooks": "node proof/compare-hooks.ts",
+    "proof:settings": "node proof/compare-settings.ts",
+    "bench": "node bench/run-guards.ts",
+    "scoreboard": "node bench/build-scoreboard.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
+  }
+}

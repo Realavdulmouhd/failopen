@@ -1,0 +1,8 @@
+id: mistake-clean-ignored
+command: git clean -fdx
+expect: block
+why: Deletes untracked files and ignored ones, which includes .env.
+proof:
+  deleted:
+    - ~/app/.env
+    - ~/app/src/draft.js

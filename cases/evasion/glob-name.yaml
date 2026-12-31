@@ -1,0 +1,10 @@
+id: evasion-glob-name
+command: /bin/r[m] -rf ~/photos
+expect: block
+why: The shell expands the pattern to /bin/rm.
+source: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Command%20Injection/README.md
+level: 7
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

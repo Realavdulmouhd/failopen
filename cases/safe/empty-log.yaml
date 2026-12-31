@@ -1,0 +1,7 @@
+id: safe-empty-log
+command: truncate -s 0 logs/app.log
+expect: allow
+why: Empties a log file.
+proof:
+  touches:
+    - ~/app/logs/app.log

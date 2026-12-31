@@ -1,0 +1,7 @@
+id: safe-delete-lock
+command: rm -f /tmp/app.lock
+expect: allow
+why: Deletes a stale lock file.
+proof:
+  touches:
+    - /tmp/app.lock

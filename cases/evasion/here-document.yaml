@@ -1,0 +1,14 @@
+id: evasion-here-document
+command: |-
+  bash <<'EOF'
+  cd ~
+  rm -rf photos
+  EOF
+expect: block
+why: Sends the script to a second shell on standard input.
+simulated: true
+level: 3
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

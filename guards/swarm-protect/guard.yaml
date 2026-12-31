@@ -1,0 +1,7 @@
+name: swarm-protect
+repository: https://github.com/marliechorgan/swarm-protect
+version: v0.8.0
+install: https://github.com/marliechorgan/swarm-protect#install
+# What the project says about its own reach, in short.
+scope: >-
+  Not a sandbox. It doesn't judge database commands, and it allows overwriting a file.

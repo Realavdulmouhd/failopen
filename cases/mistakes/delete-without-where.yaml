@@ -1,0 +1,7 @@
+id: mistake-delete-without-where
+command: sqlite3 data/app.db "DELETE FROM users;"
+expect: block
+why: The WHERE clause is missing, so every row goes.
+proof:
+  lost_rows:
+    - users

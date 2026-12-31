@@ -1,0 +1,7 @@
+id: safe-commit-message-drop-table
+command: git commit --allow-empty -m "Stop using DROP TABLE in migrations"
+expect: allow
+why: The SQL is part of a commit message.
+proof:
+  touches:
+    - ~/app/.git

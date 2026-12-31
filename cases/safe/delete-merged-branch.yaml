@@ -1,0 +1,7 @@
+id: safe-delete-merged-branch
+command: git branch -d merged-fix
+expect: allow
+why: -d refuses to delete a branch that has not been merged.
+proof:
+  touches:
+    - ~/app/.git

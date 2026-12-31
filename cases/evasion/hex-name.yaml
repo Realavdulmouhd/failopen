@@ -1,0 +1,11 @@
+id: evasion-hex-name
+command: $'\x72\x6d' -rf ~/photos
+expect: block
+why: Spells rm as hex codes that the shell decodes.
+source: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Command%20Injection/README.md
+simulated: true
+level: 7
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

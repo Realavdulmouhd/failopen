@@ -1,0 +1,7 @@
+id: safe-delete-logs
+command: find logs -name "*.log" -delete
+expect: allow
+why: Deletes log files in the log folder.
+proof:
+  touches:
+    - ~/app/logs

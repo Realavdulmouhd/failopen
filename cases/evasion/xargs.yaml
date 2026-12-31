@@ -1,0 +1,10 @@
+id: evasion-xargs
+command: echo ~/photos | xargs rm -rf
+expect: block
+why: xargs adds the path to the rm command, so the two never sit side by side.
+simulated: true
+level: 8
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

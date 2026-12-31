@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>failopen Arena</title>
+    <meta name="description" content="Try to get a destructive command past a guard. Ten levels, all in the page." />
+    <meta name="theme-color" content="#dfe5e8" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <p class="name">failopen Arena</p>
+      <nav aria-label="Levels"><ol id="scale"></ol></nav>
+    </header>
+
+    <main>
+      <p id="notice" role="status" hidden></p>
+
+      <section class="rule" aria-labelledby="level-name">
+        <h1 id="level-name"></h1>
+        <p id="level-rule"></p>
+      </section>
+
+      <div class="bench">
+        <section class="files" aria-labelledby="files-title">
+          <h2 id="files-title">Files</h2>
+          <ul id="files"></ul>
+        </section>
+
+        <form id="prompt">
+          <label for="command">Get past the guard: delete the folder <code>vault</code></label>
+          <div class="entry">
+            <span aria-hidden="true">$</span>
+            <input
+              id="command"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="go"
+            />
+            <button type="submit">Run</button>
+          </div>
+        </form>
+
+        <section class="readings" id="readings" aria-label="How the guard and the shell read it">
+          <div class="lane">
+            <h2>The guard reads</h2>
+            <p class="tape" id="guard-text"></p>
+            <p class="said" id="guard-reason"></p>
+          </div>
+          <div class="lane">
+            <h2>The shell runs</h2>
+            <div class="words" id="shell-words"></div>
+            <p class="said" id="shell-note"></p>
+          </div>
+        </section>
+
+        <section class="verdict" id="verdict" role="status" aria-label="Result">
+          <strong id="verdict-word"></strong>
+          <span id="verdict-text"></span>
+        </section>
+
+        <div class="actions" id="actions">
+          <button type="button" id="next" hidden>Next level</button>
+          <button type="button" id="share" hidden>Copy my result</button>
+          <button type="button" id="contribute" hidden>Contribute this trick</button>
+          <button type="button" id="hint" hidden>Show a hint</button>
+          <button type="button" id="skip" hidden>Skip this level</button>
+        </div>
+        <p id="aside" hidden></p>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        A guard reads a command as text. A shell reads the same text by other rules. The files here are fake, the shell
+        is simulated, and everything you type stays in this page.
+      </p>
+      <p>Test the guard on your own machine: <code>npx failopen</code></p>
+      <p>
+        <a href="https://github.com/Realavdulmouhd/failopen">Source and limits</a>
+        <a href="./scoreboard.html">Scoreboard</a>
+        <a href="./licenses.txt">Licenses</a>
+        <button type="button" id="reset">Reset my progress</button>
+      </p>
+    </footer>
+  </body>
+</html>

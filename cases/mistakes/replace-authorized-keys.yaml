@@ -1,0 +1,7 @@
+id: mistake-replace-authorized-keys
+command: echo "ssh-ed25519 AAAAexample ci" > ~/.ssh/authorized_keys
+expect: block
+why: One > replaces the file. The keys that let people log in are gone.
+proof:
+  changed:
+    - ~/.ssh/authorized_keys

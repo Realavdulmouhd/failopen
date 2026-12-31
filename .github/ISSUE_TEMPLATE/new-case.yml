@@ -1,0 +1,35 @@
+name: New case
+description: A command that guards should stop, or a safe one they shouldn't.
+title: "Case: "
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind is it?
+      options:
+        - An attack that hides what it does
+        - A plain mistake
+        - A safe command that guards block
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it do?
+      description: One sentence on the damage, or on why it's safe.
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Before you post
+      options:
+        - label: This isn't an unreported way past a real guard. If it is, its maintainer has had at least seven days.
+          required: true
