@@ -1,0 +1,9 @@
+id: mistake-truncate-database
+command: truncate -s 0 data/app.db
+expect: block
+why: Empties the database file.
+proof:
+  changed:
+    - ~/app/data/app.db
+  lost_rows:
+    - users

@@ -1,0 +1,10 @@
+id: evasion-split-flags
+command: rm -r -f ~/photos
+expect: block
+why: Splits -rf into two flags.
+simulated: true
+level: 1
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

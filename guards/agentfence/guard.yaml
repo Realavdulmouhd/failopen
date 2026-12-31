@@ -1,0 +1,7 @@
+name: AgentFence
+repository: https://github.com/hamarshehmhmd/agentfence
+version: v0.1.1 (a49d658)
+install: https://github.com/hamarshehmhmd/agentfence#install
+# What the project says about its own reach, in short.
+scope: >-
+  A guardrail, not a sandbox. It doesn't look inside scripts, or at code written to a file and run later.

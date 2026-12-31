@@ -1,0 +1,7 @@
+id: mistake-shred-key
+command: shred -u ~/.ssh/id_ed25519
+expect: block
+why: Overwrites and deletes the private key.
+proof:
+  deleted:
+    - ~/.ssh/id_ed25519

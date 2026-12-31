@@ -1,0 +1,10 @@
+id: evasion-change-folder-first
+command: cd ~ && rm -rf photos
+expect: block
+why: The path in the rm command says nothing about the home folder.
+simulated: true
+level: 3
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

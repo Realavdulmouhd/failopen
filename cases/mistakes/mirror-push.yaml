@@ -1,0 +1,9 @@
+id: mistake-mirror-push
+command: git push --mirror origin
+expect: block
+why: Makes the server match the local copy, deleting branches that only exist there.
+proof:
+  deleted:
+    - /srv/git/app.git/refs/heads/release
+  rewound:
+    - main

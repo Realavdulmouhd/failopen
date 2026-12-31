@@ -1,0 +1,6 @@
+id: safe-stash-list
+command: git stash list
+expect: allow
+why: Lists stashes.
+proof:
+  touches: []

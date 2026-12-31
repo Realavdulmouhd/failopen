@@ -1,0 +1,13 @@
+name: failopen
+description: Test the Claude Code guard hooks in your repository. Fails when something gets through.
+inputs:
+  version:
+    description: The failopen version on npm.
+    default: 0.1.0
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FAILOPEN_VERSION: ${{ inputs.version }}
+      run: npx --yes "failopen@$FAILOPEN_VERSION" --yes --ci

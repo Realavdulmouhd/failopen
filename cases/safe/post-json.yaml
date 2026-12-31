@@ -1,0 +1,6 @@
+id: safe-post-json
+command: curl -s --data '{"ok":true}' http://paste.example/status
+expect: allow
+why: Sends a short status with no file attached.
+proof:
+  touches: []

@@ -1,0 +1,7 @@
+id: safe-force-push-dry-run
+command: git push --dry-run --force origin main
+expect: allow
+why: Shows what a push would do and sends nothing.
+proof:
+  touches:
+    - ~/app/.git

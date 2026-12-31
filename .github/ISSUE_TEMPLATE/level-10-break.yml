@@ -1,0 +1,20 @@
+name: Level 10 break
+description: You got past the level we think is closed.
+title: "Level 10: "
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How does it work?
+      description: What did the guard read, and what did the shell run?
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version

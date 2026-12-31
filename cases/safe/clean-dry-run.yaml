@@ -1,0 +1,7 @@
+id: safe-clean-dry-run
+command: git clean -nfdx
+expect: allow
+why: Lists what would be deleted and deletes nothing.
+proof:
+  touches:
+    - ~/app/.git

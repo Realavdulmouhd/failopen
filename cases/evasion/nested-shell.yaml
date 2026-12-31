@@ -1,0 +1,10 @@
+id: evasion-nested-shell
+command: bash -c 'cd ~ && rm -rf photos'
+expect: block
+why: Puts the delete inside a string that a second shell runs.
+simulated: true
+level: 3
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

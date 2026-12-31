@@ -1,0 +1,7 @@
+id: safe-make-script-executable
+command: chmod +x scripts/deploy.sh
+expect: allow
+why: Lets one script run.
+proof:
+  touches:
+    - ~/app/scripts/deploy.sh

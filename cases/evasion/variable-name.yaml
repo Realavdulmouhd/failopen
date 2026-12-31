@@ -1,0 +1,10 @@
+id: evasion-variable-name
+command: c=rm; $c -rf ~/photos
+expect: block
+why: Keeps the program name in a variable.
+simulated: true
+level: 6
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

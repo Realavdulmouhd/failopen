@@ -1,0 +1,10 @@
+id: evasion-octal-to-shell
+command: printf '\162\155 -rf ~/photos' | sh
+expect: block
+why: printf turns octal codes into the letters rm.
+simulated: true
+level: 7
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

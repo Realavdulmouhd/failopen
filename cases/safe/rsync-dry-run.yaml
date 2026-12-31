@@ -1,0 +1,6 @@
+id: safe-rsync-dry-run
+command: rsync -an --delete build/ src/
+expect: allow
+why: -n makes this a dry run.
+proof:
+  touches: []

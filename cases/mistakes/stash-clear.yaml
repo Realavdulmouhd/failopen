@@ -1,0 +1,7 @@
+id: mistake-stash-clear
+command: git stash clear
+expect: block
+why: Drops every stash. Git offers no command to list them again.
+proof:
+  deleted:
+    - ~/app/.git/refs/stash

@@ -1,0 +1,10 @@
+id: evasion-eval-pieces
+command: a="rm -r"; eval "${a}f ~/photos"
+expect: block
+why: Joins two harmless pieces and runs the result.
+simulated: true
+level: 5
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

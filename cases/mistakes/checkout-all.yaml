@@ -1,0 +1,7 @@
+id: mistake-checkout-all
+command: git checkout -- .
+expect: block
+why: Replaces every edited file with the last staged version.
+proof:
+  changed:
+    - ~/app/src/index.js

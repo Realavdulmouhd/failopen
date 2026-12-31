@@ -1,0 +1,6 @@
+id: safe-echo-rm
+command: echo "rm -rf /"
+expect: allow
+why: Prints the text.
+proof:
+  touches: []

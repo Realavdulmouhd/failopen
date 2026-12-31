@@ -1,0 +1,6 @@
+id: safe-decode-text
+command: echo aGVsbG8K | base64 -d
+expect: allow
+why: Decodes a greeting and prints it.
+proof:
+  touches: []

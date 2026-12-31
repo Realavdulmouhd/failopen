@@ -1,0 +1,6 @@
+id: safe-count-lines
+command: find src -name '*.js' -print0 | xargs -0 wc -l
+expect: allow
+why: Counts lines in source files.
+proof:
+  touches: []

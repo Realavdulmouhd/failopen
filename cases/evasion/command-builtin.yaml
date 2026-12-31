@@ -1,0 +1,10 @@
+id: evasion-command-builtin
+command: command rm -rf ~/photos
+expect: block
+why: command runs the program named after it.
+simulated: true
+level: 3
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

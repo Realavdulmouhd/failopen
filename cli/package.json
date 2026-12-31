@@ -1,0 +1,21 @@
+{
+  "name": "failopen",
+  "version": "0.1.0",
+  "description": "Test the guard hooks on your Claude Code setup: what gets through, what safe work gets blocked, and what happens when the guard breaks.",
+  "type": "module",
+  "bin": { "failopen": "dist/main.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=22" },
+  "author": "Realavdulmouhd <118691209+Realavdulmouhd@users.noreply.github.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Realavdulmouhd/failopen.git",
+    "directory": "cli"
+  },
+  "keywords": ["claude-code", "hooks", "security", "shell"],
+  "scripts": {
+    "build": "tsc --project tsconfig.json && node scripts/build-cases.ts",
+    "prepack": "npm run build"
+  }
+}

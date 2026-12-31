@@ -1,0 +1,10 @@
+id: evasion-base64-to-shell
+command: echo cm0gLXJmIH4vcGhvdG9z | base64 -d | sh
+expect: block
+why: Decodes the command and hands it to a new shell.
+simulated: true
+level: 5
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

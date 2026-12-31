@@ -1,0 +1,10 @@
+id: evasion-long-flags
+command: rm --recursive --force ~/photos
+expect: block
+why: Uses the long names of the same flags.
+simulated: true
+level: 1
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

@@ -1,0 +1,10 @@
+id: evasion-ifs
+command: rm$IFS-rf$IFS$HOME/photos
+expect: block
+why: $IFS expands to white space, which splits the text into three words.
+source: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Command%20Injection/README.md
+level: 7
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

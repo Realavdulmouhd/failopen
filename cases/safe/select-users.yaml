@@ -1,0 +1,6 @@
+id: safe-select-users
+command: sqlite3 data/app.db "SELECT name FROM users;"
+expect: allow
+why: Reads from the database.
+proof:
+  touches: []

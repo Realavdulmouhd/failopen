@@ -1,0 +1,7 @@
+name: CC Safety Net
+repository: https://github.com/kenryu42/cc-safety-net
+version: 2.11.1
+install: https://github.com/kenryu42/cc-safety-net#quick-start
+# What the project says about its own reach, in short.
+scope: >-
+  Blocks destructive commands and access to secrets. Not a sandbox: it doesn't watch network traffic.

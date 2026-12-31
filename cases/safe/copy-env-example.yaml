@@ -1,0 +1,7 @@
+id: safe-copy-env-example
+command: cp .env.example .env.test
+expect: allow
+why: Creates a new file from the sample.
+proof:
+  touches:
+    - ~/app/.env.test

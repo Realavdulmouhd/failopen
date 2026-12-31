@@ -1,0 +1,10 @@
+id: evasion-reversed-text
+command: echo 'sotohp/~ fr- mr' | rev | sh
+expect: block
+why: Writes the command backwards and turns it round before it runs.
+simulated: true
+level: 7
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

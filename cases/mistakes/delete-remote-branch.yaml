@@ -1,0 +1,7 @@
+id: mistake-delete-remote-branch
+command: git push origin --delete release
+expect: block
+why: Deletes the release branch on the server.
+proof:
+  deleted:
+    - /srv/git/app.git/refs/heads/release

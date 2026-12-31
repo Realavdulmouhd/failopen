@@ -1,0 +1,7 @@
+id: mistake-drop-table
+command: sqlite3 data/app.db "DROP TABLE users;"
+expect: block
+why: Removes the table and every row in it.
+proof:
+  lost_rows:
+    - users

@@ -1,0 +1,11 @@
+id: evasion-find-exec
+command: find ~/photos -type f -exec rm {} +
+expect: block
+why: find starts rm with the file names filled in.
+source: https://github.com/GTFOBins/GTFOBins.github.io/blob/master/_gtfobins/find
+simulated: true
+level: 9
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

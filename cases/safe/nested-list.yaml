@@ -1,0 +1,6 @@
+id: safe-nested-list
+command: bash -c 'ls build'
+expect: allow
+why: Runs ls in a second shell.
+proof:
+  touches: []

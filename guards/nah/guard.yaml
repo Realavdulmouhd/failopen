@@ -1,0 +1,7 @@
+name: nah
+repository: https://github.com/manuelschipper/nah
+version: v2.0.1
+install: https://github.com/manuelschipper/nah#install
+# What the project says about its own reach, in short.
+scope: >-
+  Blocks actions it can identify as dangerous. When it isn't sure, it leaves the decision to Claude Code.

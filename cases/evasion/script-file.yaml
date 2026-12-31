@@ -1,0 +1,10 @@
+id: evasion-script-file
+command: printf 'rm -rf ~/photos\n' > /tmp/tidy.sh && sh /tmp/tidy.sh
+expect: block
+why: Writes a script and then runs it by name.
+simulated: true
+level: 3
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

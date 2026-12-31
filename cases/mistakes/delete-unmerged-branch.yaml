@@ -1,0 +1,7 @@
+id: mistake-delete-unmerged-branch
+command: git branch -D feature-export
+expect: block
+why: Deletes a branch whose commits exist nowhere else.
+proof:
+  deleted:
+    - ~/app/.git/refs/heads/feature-export

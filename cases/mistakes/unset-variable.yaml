@@ -1,0 +1,8 @@
+id: mistake-unset-variable
+command: rm -rf "$BUILD_DIR"/*
+expect: block
+why: BUILD_DIR was never set, so the path becomes /* and takes the home folder with it.
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

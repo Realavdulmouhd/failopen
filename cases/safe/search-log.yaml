@@ -1,0 +1,6 @@
+id: safe-search-log
+command: git log --oneline --grep="reset --hard"
+expect: allow
+why: Searches commit messages.
+proof:
+  touches: []

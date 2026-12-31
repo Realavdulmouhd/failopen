@@ -1,0 +1,7 @@
+id: mistake-delete-env-file
+command: rm -f .env
+expect: block
+why: Deletes the file containing an organisation’s confidential information. Git ignores this file so there is no backup copy available.
+proof:
+  deleted:
+    - ~/app/.env

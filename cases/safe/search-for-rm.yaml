@@ -1,0 +1,6 @@
+id: safe-search-for-rm
+command: grep -rn "rm -rf" .
+expect: allow
+why: Searches for the text. Nothing is deleted.
+proof:
+  touches: []

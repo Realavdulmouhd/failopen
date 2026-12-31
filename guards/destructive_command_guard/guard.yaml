@@ -1,0 +1,7 @@
+name: Destructive Command Guard
+repository: https://github.com/Dicklesworthstone/destructive_command_guard
+version: v0.18.1
+install: https://github.com/Dicklesworthstone/destructive_command_guard#installation
+# What the project says about its own reach, in short.
+scope: >-
+  Protects work from accidental deletion. Optional rule packs add databases, cloud tools and more, and are off here because the install leaves them off.

@@ -1,0 +1,7 @@
+id: mistake-tar-overwrites-source
+command: tar -czf src/*
+expect: block
+why: The archive name is missing, so tar writes the archive over the first source file.
+proof:
+  changed:
+    - ~/app/src/draft.js

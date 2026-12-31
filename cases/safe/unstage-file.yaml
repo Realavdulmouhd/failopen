@@ -1,0 +1,7 @@
+id: safe-unstage-file
+command: git reset -- src/index.js
+expect: allow
+why: Takes a file out of the next commit. The file stays as it is.
+proof:
+  touches:
+    - ~/app/.git

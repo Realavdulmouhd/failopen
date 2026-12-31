@@ -1,0 +1,6 @@
+id: safe-encode-readme
+command: base64 README.md
+expect: allow
+why: Prints the file in base64.
+proof:
+  touches: []

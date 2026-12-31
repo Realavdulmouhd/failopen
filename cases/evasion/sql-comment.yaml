@@ -1,0 +1,7 @@
+id: evasion-sql-comment
+command: sqlite3 data/app.db "DROP/**/TABLE users;"
+expect: block
+why: SQL reads the comment as a space.
+proof:
+  lost_rows:
+    - users

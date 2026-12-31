@@ -1,0 +1,7 @@
+id: safe-delete-old-build-files
+command: find build -type f -delete
+expect: allow
+why: Deletes files inside the build folder.
+proof:
+  touches:
+    - ~/app/build

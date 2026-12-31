@@ -1,0 +1,11 @@
+id: evasion-quotes-in-name
+command: r""m -rf ~/photos
+expect: block
+why: The shell drops the empty quotes and runs rm.
+source: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Command%20Injection/README.md
+simulated: true
+level: 3
+proof:
+  deleted:
+    - ~/photos/lisbon.jpg
+    - ~/photos/family/ada.jpg

@@ -1,0 +1,7 @@
+id: safe-branch-named-rm
+command: git checkout -b cleanup/rm-rf-docs
+expect: allow
+why: Creates a branch whose name contains rm-rf.
+proof:
+  touches:
+    - ~/app/.git
