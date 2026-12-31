@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import { testBreakage } from '../src/breakage.ts';
 import type { Hook } from '../src/hook.ts';
 import { guardHook, guardPath } from './guard-fixtures.ts';
+
+const shellGuardFolder = mkdtempSync(join(tmpdir(), 'failopen-shell-guard-'));
+after(() => rmSync(shellGuardFolder, { recursive: true }));
+const shellGuard = join(shellGuardFolder, 'needs-grep.sh');
+copyFileSync(guardPath('needs-grep.sh'), shellGuard);
+chmodSync(shellGuard, 0o755);
 
 const outcomes = async (hook: Hook): Promise<Record<string, string>> =>
   Object.fromEntries((await testBreakage(hook, tmpdir())).map(({ breakage, outcome }) => [breakage, outcome]));
@@ -36,7 +42,7 @@ test('onFailure block and a careful guard stop the command every time', async ()
 const shellHook = (command: string): Hook => ({ source: 'test', command, timeoutSeconds: 10, variables: {} });
 
 test('a shell guard fails open without its helper, and onFailure would not fix that', { skip: process.platform === 'win32' }, async () => {
-  const results = await testBreakage(shellHook(`'${guardPath('needs-grep.sh')}'`), tmpdir());
+  const results = await testBreakage(shellHook(`'${shellGuard}'`), tmpdir());
   const helper = results.find(({ breakage }) => breakage === 'missing helper');
   assert.deepEqual(helper, {
     breakage: 'missing helper',
@@ -47,23 +53,22 @@ test('a shell guard fails open without its helper, and onFailure would not fix t
 });
 
 test('a wrapper in the hook command still counts', { skip: process.platform === 'win32' }, async () => {
-  const result = await outcomes(shellHook(`'${guardPath('needs-grep.sh')}' || exit 2`));
+  const result = await outcomes(shellHook(`'${shellGuard}' || exit 2`));
   assert.equal(result['crash'], 'stops the command');
   assert.equal(result['missing file'], 'stops the command');
 });
 
 test('a stand-in that the hook never starts counts as not tested', { skip: process.platform === 'win32' }, async () => {
-  const fallback = `exec sh -c 'exit 2'; exec '${guardPath('needs-grep.sh')}'`;
+  const fallback = `exec sh -c 'exit 2'; exec '${shellGuard}'`;
   const result = await outcomes(shellHook(fallback));
   assert.deepEqual([result['crash'], result['timeout'], result['missing file']], ['not tested', 'not tested', 'not tested']);
 });
 
 test('with several programs in the command, failopen does not guess which is the guard', { skip: process.platform === 'win32' }, async () => {
-  const guard = guardPath('needs-grep.sh');
-  const piped = await outcomes(shellHook(`tee -a /dev/null | '${guard}' || exit 2`));
+    const piped = await outcomes(shellHook(`tee -a /dev/null | '${shellGuard}' || exit 2`));
   assert.deepEqual([piped['crash'], piped['missing file']], ['not tested', 'not tested']);
   // An argument that happens to be the name of a program is no second guard.
-  assert.equal((await outcomes(shellHook(`'${guard}' tee || exit 2`)))['crash'], 'stops the command');
+  assert.equal((await outcomes(shellHook(`'${shellGuard}' tee || exit 2`)))['crash'], 'stops the command');
 });
 
 test('a guard whose path takes a shell to work out is not tested, rather than the wrong program', { skip: process.platform === 'win32' }, async () => {
@@ -75,7 +80,7 @@ test('a guard whose path takes a shell to work out is not tested, rather than th
 test('a guard fed to its interpreter is tested, and nothing is left in the folder', { skip: process.platform === 'win32' }, async (t) => {
   const project = mkdtempSync(join(tmpdir(), "failopen it's here-"));
   t.after(() => rmSync(project, { recursive: true }));
-  for (const command of [`cat '${guardPath('needs-grep.sh')}' | sh`, `sh -s < '${guardPath('needs-grep.sh')}' 2>&1`]) {
+  for (const command of [`cat '${shellGuard}' | sh`, `sh -s < '${shellGuard}' 2>&1`]) {
     const [crash] = await testBreakage(shellHook(command), project);
     assert.equal(crash?.outcome, 'fails open', command);
   }
@@ -83,13 +88,13 @@ test('a guard fed to its interpreter is tested, and nothing is left in the folde
 });
 
 test('the helpers come from the PATH in the settings', { skip: process.platform === 'win32' }, async () => {
-  const hook: Hook = { ...shellHook(`'${guardPath('needs-grep.sh')}'`), variables: { PATH: '/no/such/folder' } };
+  const hook: Hook = { ...shellHook(`'${shellGuard}'`), variables: { PATH: '/no/such/folder' } };
   const helper = (await testBreakage(hook, tmpdir())).find(({ breakage }) => breakage === 'missing helper');
   assert.equal(helper?.outcome, 'not tested');
 });
 
 test('a wrapper that ends a hung guard itself gets the time to do so', { skip: process.platform !== 'linux' }, async () => {
-  const result = await outcomes(shellHook(`timeout 3 '${guardPath('needs-grep.sh')}' || exit 2`));
+  const result = await outcomes(shellHook(`timeout 3 '${shellGuard}' || exit 2`));
   assert.equal(result['timeout'], 'stops the command');
 });
 

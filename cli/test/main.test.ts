@@ -178,6 +178,11 @@ describe('command line', { concurrency: true }, () => {
     const badge = join(machine.project, 'badge.svg');
     const { code, out } = await run(machine, '--yes', '--json', '--ci', '--badge', badge);
     const report = JSON.parse(out);
+    const wrongAnswers = report.commands.filter(({ expect, result }: { expect: string; result: string }) =>
+      result !== (expect === 'block' ? 'blocked' : 'got through'));
+    assert.deepEqual(wrongAnswers, []);
+    assert.deepEqual(report.guards.filter(({ runsItsInput }: { runsItsInput: boolean }) => runsItsInput), []);
+    assert.deepEqual(report.guards[0].breakage.filter(({ outcome }: { outcome: string }) => outcome === 'fails open'), []);
     assert.equal(code, 0);
     assert.equal(report.scores.mistake.blocked, 30);
     assert.equal(report.scores.safe.blocked, 0);
